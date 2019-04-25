@@ -1,4 +1,4 @@
-# Sistema de gerenciamento de Mercado 
+# Sistema de gerenciamento do mercadinho-J&J 
 
 ## Autores:
 - Carlos Eduardo da Silva Reginado
