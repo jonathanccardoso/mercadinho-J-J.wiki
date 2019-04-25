@@ -1,8 +1,8 @@
 # Sistema de gerenciamento do mercadinho-J&J 
 
 ## Autores:
-- Carlos Eduardo da Silva Reginado
-- Jonathan Cardoso Ferreira de Moura
+- <https://github.com/jonathanccardoso>
+- <https://github.com/lowliet64>
 
 ## Objetivo
 Construir um Sistema que seja capaz de auxiliar no gerenciamento de atividades na rotina de um mercadinho comum utilizando a linguagem JAVA e aplicando os conceitos aprendidos na matéria de POO.
@@ -23,9 +23,11 @@ O sistema a ser desenvolvido terá as seguintes funcionalidades
 - Cadastro de compras
 - Remoção de compras
 - Histórico de compras
+- Processar venda
+- Definir tipo de venda
+- Remoção de vendas
+- Histórico de vendas
 - Verificação de dívida com o mercado
 - O dono do mercado poderá ver os clientes que o devem
-- O dono do cliente poderá ver os clientes que quitaram suas dívidas
-**(em aberto)**
-
-## Arquitetura planejada para o sistema:
+- Ver total de crédito.
+- Ver total de débito por cliente.
