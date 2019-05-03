@@ -2,8 +2,8 @@
 
 ## Good Practice
 
-- git checkout -b model-controller
-- git push origin model-controller
+- git checkout -b branch-name
+- git push origin branch-name
 - (merge references issue)
 - (close issue references branch)
 
