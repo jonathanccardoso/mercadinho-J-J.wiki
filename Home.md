@@ -17,6 +17,9 @@
 -->
 <!--
 
+- RETIRA TABLE MERCADO
+- (RELAÇÃO) CHAMA-SE item_venda (com produto, quantidade)
+
 create database mercado;
 
 create table mercado(
