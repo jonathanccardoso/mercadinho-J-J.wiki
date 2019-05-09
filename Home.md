@@ -22,20 +22,13 @@
 
 create database mercado;
 
-create table mercado(
-    id_mercado serial,
-    nome varchar (50) NOT NULL,
-    CPNJ varchar (50) NOT NULL,
-    CONSTRAINT pk_mercado PRIMARY KEY(id_mercado)
-);
-
 create table cliente(
     id_cliente serial, 
     nome varchar (50) NOT NULL, 
-    endereco varchar (50), 
+    endereco varchar (50),
+    divida float NOT NULL,
     id_mercado integer,
-    CONSTRAINT pk_cliente PRIMARY KEY(id_cliente),
-    constraint fk_Mercado_id_mercado foreign key (id_mercado) references mercado (id_mercado)
+    CONSTRAINT pk_cliente PRIMARY KEY(id_cliente)
 );
 
 create table venda(
