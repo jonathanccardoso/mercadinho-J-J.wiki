@@ -58,11 +58,13 @@ create table produto(
     CONSTRAINT fk_Mercado_id_mercado FOREIGN KEY (id_mercado) REFERENCES mercado (id_mercado)
 );
 
-create table venda_produto (
-    fk_Venda_id_venda integer not null, 
-    fk_Produto_id_produto integer not null,
-    CONSTRAINT pk_Venda_venda PRIMARY KEY (fk_Venda_id_venda, fk_Produto_id_produto),
-    CONSTRAINT Venda_Produto_fk_Venda_id_venda FOREIGN KEY (fk_Venda_id_venda) REFERENCES venda (id_venda),
+create table item_venda (
+    produto varchar (50) NOT NULL, 
+    quantidade Integer NOT NULL, 
+    fk_Venda_id_venda integer not null,
+    fk_Produto_id_produto integer not null, 
+    CONSTRAINT pk_Venda_venda PRIMARY KEY (fk_Venda_id_venda, fk_Produto_id_produto), 
+    CONSTRAINT Venda_Produto_fk_Venda_id_venda FOREIGN KEY (fk_Venda_id_venda) REFERENCES venda (id_venda), 
     CONSTRAINT Venda_Produto_fk_Produto_id_produto FOREIGN KEY (fk_Produto_id_produto) REFERENCES produto (id_produto)
 );
 
