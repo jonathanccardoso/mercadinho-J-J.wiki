@@ -15,19 +15,14 @@
 'password' 97a1b7673d5c9db6ee0f0a30aca61a08eafad7f0ced24ae9f4d86898a92f98be 
 
 -->
+
 <!--
-
-- RETIRA TABLE MERCADO
-- (RELAÇÃO) CHAMA-SE item_venda (com produto_nome, produto_quantidade)
-
-create database mercado;
 
 create table cliente(
     id_cliente serial, 
     nome varchar (50) NOT NULL, 
     endereco varchar (50),
-    divida float NOT NULL,
-    id_mercado integer,
+    divida decimal (5,2) NOT NULL,
     CONSTRAINT pk_cliente PRIMARY KEY(id_cliente)
 );
 
@@ -45,10 +40,8 @@ create table produto(
     nome varchar (50) NOT NULL, 
     slote Integer NOT NULL, 
     quantidade Integer NOT NULL, 
-    preco float NOT NULL, 
-    id_mercado Integer,
-    CONSTRAINT pk_produto PRIMARY KEY (id_produto),
-    CONSTRAINT fk_Mercado_id_mercado FOREIGN KEY (id_mercado) REFERENCES mercado (id_mercado)
+    preco decimal (10,2) NOT NULL,
+    CONSTRAINT pk_produto PRIMARY KEY (id_produto)
 );
 
 create table item_venda (
