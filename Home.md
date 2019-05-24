@@ -4,8 +4,12 @@
 
 - git checkout -b branch-name
 - git push origin branch-name
+
 - (merge references issue)
+
 - (close issue references branch)
+- git branch -d branch-name (deelete local)
+-  git push origin :branch-name (delete remote)
 
 <!-- db-heroku 
 
