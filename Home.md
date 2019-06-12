@@ -22,6 +22,7 @@
 
 <!--
 
+# adcicionar banco
 create table cliente(
     id_cliente serial,
     nome varchar (50) NOT NULL, 
@@ -57,6 +58,13 @@ create table item_venda(
     CONSTRAINT Venda_Produto_fk_Venda_id_venda FOREIGN KEY (fk_Venda_id_venda) REFERENCES venda (id_venda), 
     CONSTRAINT Venda_Produto_fk_Produto_id_produto FOREIGN KEY (fk_Produto_id_produto) REFERENCES produto (id_produto)
 );
+
+# connection
+## https://github.com/rickyalbuq/CrushManager/blob/master/src/crushmanager/motor/Conexao.java
+# DAO configurar metodos de insert, delete e update de cada tabela
+
+## https://github.com/rickyalbuq/CrushManager/blob/master/src/crushmanager/controladores/MeuPerfil.java
+# VIEWS chamada dos metodos do DAO sempre com try e catch (nos insert e update)
 
 -->
 
