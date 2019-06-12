@@ -22,8 +22,9 @@
 
 <!--
 
+
 create table cliente(
-    id_cliente serial, 
+    id_cliente serial,
     nome varchar (50) NOT NULL, 
     endereco varchar (50),
     divida decimal (5,2) NOT NULL,
@@ -32,31 +33,32 @@ create table cliente(
 
 create table venda(
     id_venda serial,
-    valor_total float NOT NULL,
-    data_venda Date NOT NULL,
+    valor_total decimal (5,2) NOT NULL,
+    data_venda varchar NOT NULL, -- Date
+    debito boolean not null,
     id_cliente integer,
     CONSTRAINT pk_venda PRIMARY KEY(id_venda),
     CONSTRAINT fk_Cliente_id_cliente FOREIGN KEY (id_cliente) REFERENCES Cliente (id_cliente)
 );
 
 create table produto(
-    id_produto serial, 
-    nome varchar (50) NOT NULL, 
-    slote Integer NOT NULL, 
+    slote serial, --slote
+    nome varchar (50) NOT NULL,
     quantidade Integer NOT NULL, 
     preco decimal (10,2) NOT NULL,
     CONSTRAINT pk_produto PRIMARY KEY (id_produto)
 );
 
 create table item_venda (
-    produto varchar (50) NOT NULL, 
+    produto varchar (50), 
     quantidade Integer NOT NULL, 
-    fk_Venda_id_venda integer not null,
-    fk_Produto_id_produto integer not null, 
+    fk_Venda_id_venda integer,
+    fk_Produto_id_produto integer, 
     CONSTRAINT pk_Venda_venda PRIMARY KEY (fk_Venda_id_venda, fk_Produto_id_produto), 
     CONSTRAINT Venda_Produto_fk_Venda_id_venda FOREIGN KEY (fk_Venda_id_venda) REFERENCES venda (id_venda), 
     CONSTRAINT Venda_Produto_fk_Produto_id_produto FOREIGN KEY (fk_Produto_id_produto) REFERENCES produto (id_produto)
 );
+
 
 -->
 
