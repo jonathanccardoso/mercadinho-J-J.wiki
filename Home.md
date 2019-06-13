@@ -22,13 +22,12 @@
 
 <!--
 
-# adcicionar banco
 create table cliente(
-    id_cliente serial,
+    cpf varchar (50),
     nome varchar (50) NOT NULL, 
     endereco varchar (50),
     divida decimal (5,2) NOT NULL,
-    CONSTRAINT pk_cliente PRIMARY KEY(id_cliente)
+    CONSTRAINT pk_cliente PRIMARY KEY(cpf)
 );
 
 create table venda(
@@ -36,9 +35,9 @@ create table venda(
     valor_total decimal (5,2) NOT NULL,
     data_venda Date NOT NULL,
     debito boolean not null,
-    id_cliente integer,
+    cpf_cliente varchar (50),
     CONSTRAINT pk_venda PRIMARY KEY(id_venda),
-    CONSTRAINT fk_Cliente_id_cliente FOREIGN KEY (id_cliente) REFERENCES Cliente (id_cliente)
+    CONSTRAINT fk_Cliente_cpf_cliente FOREIGN KEY (cpf_cliente) REFERENCES Cliente (cpf)
 );
 
 create table produto(
@@ -46,25 +45,25 @@ create table produto(
     nome varchar (50) NOT NULL,
     quantidade Integer NOT NULL, 
     preco decimal (10,2) NOT NULL,
-    CONSTRAINT pk_produto PRIMARY KEY (id_produto)
+    CONSTRAINT pk_produto PRIMARY KEY (slote)
 );
 
 create table item_venda(
     produto varchar (50), 
     quantidade Integer NOT NULL, 
     fk_Venda_id_venda integer,
-    fk_Produto_id_produto integer, 
-    CONSTRAINT pk_Venda_venda PRIMARY KEY (fk_Venda_id_venda, fk_Produto_id_produto), 
+    fk_Produto_slote_produto integer, 
+    CONSTRAINT pk_Venda_venda PRIMARY KEY (fk_Venda_id_venda, fk_Produto_slote_produto), 
     CONSTRAINT Venda_Produto_fk_Venda_id_venda FOREIGN KEY (fk_Venda_id_venda) REFERENCES venda (id_venda), 
-    CONSTRAINT Venda_Produto_fk_Produto_id_produto FOREIGN KEY (fk_Produto_id_produto) REFERENCES produto (id_produto)
+    CONSTRAINT Venda_Produto_fk_Produto_slote_produto FOREIGN KEY (fk_Produto_slote_produto) REFERENCES produto (slote)
 );
 
-# connection
-## https://github.com/rickyalbuq/CrushManager/blob/master/src/crushmanager/motor/Conexao.java
-# DAO configurar metodos de insert, delete e update de cada tabela
+-- # connection
+-- https://github.com/rickyalbuq/CrushManager/blob/master/src/crushmanager/motor/Conexao.java
+-- # DAO configurar metodos de insert, delete e update de cada tabela
 
-## https://github.com/rickyalbuq/CrushManager/blob/master/src/crushmanager/controladores/MeuPerfil.java
-# VIEWS chamada dos metodos do DAO sempre com try e catch (nos insert e update)
+-- https://github.com/rickyalbuq/CrushManager/blob/master/src/crushmanager/controladores/MeuPerfil.java
+-- # VIEWS chamada dos metodos do DAO sempre com try e catch (nos insert e update)
 
 -->
 
