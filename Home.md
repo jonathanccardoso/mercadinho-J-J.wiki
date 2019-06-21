@@ -41,22 +41,23 @@ create table venda(
 );
 
 create table produto(
-    slote serial,
+    lote serial,
     nome varchar (50) NOT NULL,
     quantidade Integer NOT NULL, 
     preco decimal (10,2) NOT NULL,
-    CONSTRAINT pk_produto PRIMARY KEY (slote)
+    CONSTRAINT pk_produto PRIMARY KEY (lote)
 );
 
 create table item_venda(
     produto varchar (50), 
     quantidade Integer NOT NULL, 
     fk_Venda_id_venda integer,
-    fk_Produto_slote_produto integer, 
-    CONSTRAINT pk_Venda_venda PRIMARY KEY (fk_Venda_id_venda, fk_Produto_slote_produto), 
+    fk_Produto_lote_produto integer, 
+    CONSTRAINT pk_Venda_venda PRIMARY KEY (fk_Venda_id_venda, fk_Produto_lote_produto), 
     CONSTRAINT Venda_Produto_fk_Venda_id_venda FOREIGN KEY (fk_Venda_id_venda) REFERENCES venda (id_venda), 
-    CONSTRAINT Venda_Produto_fk_Produto_slote_produto FOREIGN KEY (fk_Produto_slote_produto) REFERENCES produto (slote)
+    CONSTRAINT Venda_Produto_fk_Produto_lote_produto FOREIGN KEY (fk_Produto_lote_produto) REFERENCES produto (lote)
 );
+
 
 -- # connection
 -- https://github.com/rickyalbuq/CrushManager/blob/master/src/crushmanager/motor/Conexao.java
