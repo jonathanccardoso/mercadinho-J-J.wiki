@@ -60,7 +60,10 @@ create table item_venda(
 insert into cliente values ('270293748', 'joao', 'endereco', 30.00);
 insert into venda values (1, 20.00, '1998-09-29', False, 270293748);
 insert into produto values (1, 'produto nome', 2, 02.00);
-insert into item_venda values (2, 1, 1);
+insert into produto values (22, 'produto nome2', 2, 03.00);
+insert into item_venda values (5, 1, 1);
+update item_venda set quantidade = 10 where item_venda.fk_Venda_id_venda = 1 and item_venda.fk_Produto_lote_produto = 1
+-- delete from item_venda where item_venda.fk_Venda_id_venda = 1 and item_venda.fk_Produto_lote_produto = 1
 
 -->
 
