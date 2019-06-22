@@ -29,7 +29,6 @@ create table cliente(
     divida decimal (5,2) NOT NULL,
     CONSTRAINT pk_cliente PRIMARY KEY(cpf)
 );
-
 create table venda(
     id_venda serial,
     valor_total decimal (5,2) NOT NULL,
@@ -49,22 +48,19 @@ create table produto(
 );
 
 create table item_venda(
-    produto varchar (50), 
+    -- produto varchar (50) not null, 
     quantidade Integer NOT NULL, 
     fk_Venda_id_venda integer,
     fk_Produto_lote_produto integer, 
-    CONSTRAINT pk_Venda_venda PRIMARY KEY (fk_Venda_id_venda, fk_Produto_lote_produto), 
-    CONSTRAINT Venda_Produto_fk_Venda_id_venda FOREIGN KEY (fk_Venda_id_venda) REFERENCES venda (id_venda), 
-    CONSTRAINT Venda_Produto_fk_Produto_lote_produto FOREIGN KEY (fk_Produto_lote_produto) REFERENCES produto (lote)
+    CONSTRAINT pk_Venda_venda PRIMARY KEY (fk_Venda_id_venda, fk_Produto_lote_produto),
+    CONSTRAINT Venda_Produto_fk_Venda_id_venda FOREIGN KEY (fk_Venda_id_venda) REFERENCES Venda (id_venda),
+    CONSTRAINT Venda_Produto_fk_Produto_lote_produto FOREIGN KEY (fk_Produto_lote_produto) REFERENCES produto(lote)
 );
 
-
--- # connection
--- https://github.com/rickyalbuq/CrushManager/blob/master/src/crushmanager/motor/Conexao.java
--- # DAO configurar metodos de insert, delete e update de cada tabela
-
--- https://github.com/rickyalbuq/CrushManager/blob/master/src/crushmanager/controladores/MeuPerfil.java
--- # VIEWS chamada dos metodos do DAO sempre com try e catch (nos insert e update)
+insert into cliente values ('270293748', 'joao', 'endereco', 30.00);
+insert into venda values (1, 20.00, '1998-09-29', False, 270293748);
+insert into produto values (1, 'produto nome', 2, 02.00);
+insert into item_venda values (2, 1, 1);
 
 -->
 
