@@ -66,5 +66,3 @@ update item_venda set quantidade = 10 where item_venda.fk_Venda_id_venda = 1 and
 -- delete from item_venda where item_venda.fk_Venda_id_venda = 1 and item_venda.fk_Produto_lote_produto = 1
 
 -->
-
-[Project document](https://docs.google.com/document/d/1Ssbc9bi08FAQNijM3DpLvgjVNkAWoaJbzQD9dIP7Edk/edit)
